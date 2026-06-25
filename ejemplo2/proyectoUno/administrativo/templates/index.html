@@ -9,7 +9,7 @@
 <h3>Número de estudiantes {{ numero_estudiantes }}</h3>
 
 <ul>
- {% for e in estudiantes %}
+{% for e in estudiantes %}
 
   <li>
     {{e}} - [<a href="{% url 'obtener_estudiante' e.id %}">ver</a>] -
@@ -20,11 +20,12 @@
       <ul>
         {% for t in e.numeros_telefonicos.all %}
           <li>
-            <span>{{t.telefono}} - {{t.tipo}} - [<a href="{% url 'editar_numero_telefonico' t.id %}">editar</a>] </span>
+            <span>{{t.telefono}} - {{t.tipo}} - {{t.obtener_operadora}} {{t.obtener_operadora2}} [<a href="{% url 'editar_numero_telefonico' t.id %}">editar</a>] </span>
           </li>
         {% endfor %}
       </ul>
-    [<a href="{% url 'crear_numero_telefonico_estudiante' e.id%}">+Teléfono</a>]
+    [<a href="{% url 'crear_numero_telefonico_estudiante' e.id%}">+Teléfono</a>] 
+    ({{e.obtener_numeros_telefonicos}}# actuales)
   </li>
   <hr />
 
