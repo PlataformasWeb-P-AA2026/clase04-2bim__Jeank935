@@ -79,3 +79,6 @@ footer{
   background: #5E5E5E;
   color: #FFF;
 }
+.error{
+  color: red;
+}

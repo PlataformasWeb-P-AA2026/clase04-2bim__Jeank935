@@ -37,7 +37,7 @@ class EstudianteForm(ModelForm):
 
     def clean_cedula(self):
         valor = self.cleaned_data['cedula']
-        if len(valor) != 10:
+        if len(valor) != 10:    
             raise forms.ValidationError("Ingrese cédula con 10 dígitos")
         return valor
 
@@ -53,6 +53,17 @@ class NumeroTelefonicoForm(ModelForm):
         model = NumeroTelefonico
         fields = ['telefono', 'tipo', 'estudiante']
 
+    def clean_telefono(self):
+        valor = self.cleaned_data.get('telefono')
+        
+        prefijo = valor[:3]
+        
+        if prefijo not in ['099', '098']:
+            raise forms.ValidationError("Solo se aceptan números Claro (099) y Movistar (098)")
+            
+        return valor
+       
+        
 
 class NumeroTelefonicoEstudianteForm(ModelForm):
 
@@ -65,3 +76,12 @@ class NumeroTelefonicoEstudianteForm(ModelForm):
     class Meta:
         model = NumeroTelefonico
         fields = ['telefono', 'tipo', 'estudiante']
+    def clean_telefono(self):
+        valor = self.cleaned_data.get('telefono')
+        
+        prefijo = valor[:3]
+        
+        if prefijo not in ['099', '098']:
+            raise forms.ValidationError("Solo se aceptan números Claro (099) y Movistar (098)")
+            
+        return valor

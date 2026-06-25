@@ -34,3 +34,13 @@ class NumeroTelefonico(models.Model):
 
     def __str__(self):
         return "%s %s" % (self.telefono, self.tipo)
+    
+    def obtener_operadora(self):
+        prefijo= self.telefono[:3]
+       
+        if prefijo == '099':
+            return "Claro"
+        elif prefijo == '098':
+            return "Movistar"
+        else:
+            return "Convencional"
