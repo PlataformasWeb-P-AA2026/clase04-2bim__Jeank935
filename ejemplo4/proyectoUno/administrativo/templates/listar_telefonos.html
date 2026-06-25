@@ -1,0 +1,47 @@
+{% extends "master.html" %}
+
+{% block title %}
+  Listado de Telefonos
+{% endblock %}
+
+{% block content %}
+<h3>Números de Telefonos</h3>
+<!-- editar
+quien pertenece
+tipo
+operadora -->
+
+<table id="tabla_datos">
+
+  <thead>
+    <tr>
+        <th>Dueño Telefono</th>
+      <th>Telefono</th>
+      <th>tipo</th>
+      <th>Operadora</th>
+      
+      <th>Editar Telefono</th>
+      
+    </tr>
+  </thead>
+
+  {% for t in telefonos %}
+  <tr>
+    <td> {{t.estudiante}} </td>
+    <td> {{t.telefono}} </td>
+    <td> {{t.tipo}} </td>
+    <td> {{t.obtener_operadora}} </td>
+    
+    <td> <a href="{% url 'editar_numero_telefonico' t.id %}">editar</a> </td>
+
+
+  </tr>
+  {% endfor %}
+</table>
+
+<script type="text/javascript">
+  $(document).ready( function () {
+    $('#tabla_datos').DataTable();
+  });
+</script>
+{% endblock %}

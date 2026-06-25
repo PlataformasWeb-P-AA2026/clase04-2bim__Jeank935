@@ -9,6 +9,8 @@ from . import views
 
 urlpatterns = [
         path('', views.index, name='index'),
+        path('listar_telefono', views.listar_telefonos,
+              name='listar_telefonos'),
         path('estudiante/<int:id>', views.obtener_estudiante, 
             name='obtener_estudiante'),
         path('crear/estudiante', views.crear_estudiante, 
