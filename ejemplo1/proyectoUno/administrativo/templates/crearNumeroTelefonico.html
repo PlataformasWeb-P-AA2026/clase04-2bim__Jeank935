@@ -1,7 +1,11 @@
-<h2>Crear Número Telefónico</h3>
+{% extends "master.html" %}
+{% block title %}
+Editar Telefono
+{% endblock %}
 
+{% block content %}
 <form action="" method="post">
-
+  <h2>Crear Número Telefónico</h3>
   {% csrf_token %}
 
   {{formulario.as_p}}
@@ -10,3 +14,4 @@
 </form>
 
 [<a href="{% url 'index' %}">inicio</a>]
+{% endblock %}
