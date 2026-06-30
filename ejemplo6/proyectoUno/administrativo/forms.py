@@ -77,7 +77,7 @@ class ContactanosForm(ModelForm):
         fields = ['username','correo','mensaje']
         widgets = {
             'mensaje': forms.Textarea(attrs={
-                # 'rows': 5,
+                'rows': 10,
                 'class': 'form-control'
             })
         }
