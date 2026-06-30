@@ -52,7 +52,11 @@ class NumeroTelefonicoForm(ModelForm):
     class Meta:
         model = NumeroTelefonico
         fields = ['telefono', 'tipo', 'estudiante']
-
+        labels = {
+            'telefono': _('Ingrese telefono por favor'),
+            'tipo': _('Ingrese tipo por favor'),
+            'estudiante': _('Ingrese el estudiante que le pertenece el telefono por favor'),
+        }
 
 class NumeroTelefonicoEstudianteForm(ModelForm):
 
