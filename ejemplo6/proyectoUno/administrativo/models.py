@@ -34,3 +34,12 @@ class NumeroTelefonico(models.Model):
 
     def __str__(self):
         return "%s %s" % (self.telefono, self.tipo)
+
+# username,correo,mensaje
+class Contactanos(models.Model):
+    username = models.CharField(max_length=100)
+    correo = models.CharField(max_length=100)
+    mensaje = models.CharField(max_length=25)
+
+    def __str__(self):
+        return f"{self.username} - {self.correo} - {self.mensaje}"

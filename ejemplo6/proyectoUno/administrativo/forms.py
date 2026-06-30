@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from django import forms
 
 from administrativo.models import Estudiante, \
-        NumeroTelefonico
+        NumeroTelefonico, Contactanos
 
 class EstudianteForm(ModelForm):
     class Meta:
@@ -69,3 +69,30 @@ class NumeroTelefonicoEstudianteForm(ModelForm):
     class Meta:
         model = NumeroTelefonico
         fields = ['telefono', 'tipo', 'estudiante']
+
+class ContactanosForm(ModelForm):
+    
+    class Meta:
+        model = Contactanos
+        fields = ['username','correo','mensaje']
+        widgets = {
+            'mensaje': forms.Textarea(attrs={
+                # 'rows': 5,
+                'class': 'form-control'
+            })
+        }
+        labels = {
+            'username': _('Ingrese su username'),
+            'correo': _('Ingrese su correo'),
+            'mensaje': _('Ingrese su mensaje '),
+        }
+
+    def clean_mensaje(self):
+        mensaje = self.cleaned_data.get('mensaje')
+        
+        if len(mensaje) < 25:
+            raise forms.ValidationError(_('El mensaje debe tener al menos 25 caracteres.'))
+            
+        return mensaje
+        
+        
